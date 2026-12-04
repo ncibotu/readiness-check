@@ -214,6 +214,14 @@
     background:var(--accent);
     color:#fff;
   }
+  .choices{display:flex;flex-direction:column;gap:8px;max-width:520px;}
+  .choice{
+    font-family:inherit;font-size:14px;font-weight:600;text-align:left;line-height:1.4;
+    padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink-muted);cursor:pointer;
+  }
+  .choice:focus-visible{outline:2px solid var(--quality);outline-offset:2px;}
+  .choice[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
   .toggle button.no[aria-pressed="true"]{
     background:var(--no-selected);
     color:var(--ink);
@@ -593,6 +601,58 @@
   .lang-switch button + button{border-left:1px solid var(--line);}
   .lang-switch button[aria-pressed="true"]{background:var(--accent);color:#fff;}
   .lang-switch button:focus-visible{outline:2px solid var(--quality);outline-offset:-2px;}
+
+  /* v2.0: path, reminder and fixed-price offer */
+  .path, .remind, .offer{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px clamp(16px,4vw,26px);
+  }
+  .path h3, .remind h3, .offer h3{margin:0 0 4px;font-size:18px;font-weight:700;}
+  .path-sub{margin:0 0 14px;font-size:13.5px;color:var(--ink-faint);}
+  .path-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .path-step{
+    border:1px solid var(--line);border-radius:12px;padding:12px;
+    display:flex;flex-direction:column;gap:6px;background:var(--surface);
+  }
+  .path-step--current{border:2px solid var(--accent);background:var(--accent-soft);}
+  .path-step--todo{opacity:0.6;}
+  .path-num{
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;font-size:12px;font-weight:700;
+    background:var(--surface-2);color:var(--ink-muted);
+  }
+  .path-step--current .path-num{background:var(--accent);color:#fff;}
+  .path-step--done .path-num{background:var(--good-soft);color:var(--good);}
+  .path-name{font-weight:700;font-size:15px;}
+  .path-here{
+    align-self:flex-start;font-family:"IBM Plex Mono", ui-monospace, monospace;font-size:10.5px;
+    letter-spacing:0.06em;text-transform:uppercase;color:var(--accent-ink);
+  }
+  .path-desc{font-size:12.5px;line-height:1.45;color:var(--ink-muted);}
+  .path-note{
+    margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.5;
+    background:var(--risk-soft);color:var(--risk);
+  }
+  @media (max-width:560px){ .path-steps{grid-template-columns:1fr;} }
+
+  .remind p, .offer p{margin:0 0 12px;font-size:14px;line-height:1.55;color:var(--ink-muted);}
+  .remind-btns{display:flex;flex-wrap:wrap;gap:10px;}
+  .remind-btn{
+    font-family:inherit;font-size:14px;font-weight:700;color:var(--accent-ink);background:var(--surface);
+    border:1.5px solid var(--accent);padding:10px 18px;border-radius:11px;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .remind-btn:focus-visible, .offer-btn:focus-visible{outline:2px solid var(--quality);outline-offset:2px;}
+
+  .offer-eyebrow{
+    display:block;margin-bottom:6px;font-family:"IBM Plex Mono", ui-monospace, monospace;font-size:11.5px;
+    letter-spacing:0.06em;text-transform:uppercase;color:var(--quality);
+  }
+  .offer .offer-price{font-weight:700;color:var(--ink);}
+  .offer-btn{
+    display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:11px;
+    font-size:14px;font-weight:700;text-decoration:none;color:var(--quality);border:1.5px solid var(--quality);
+  }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -657,6 +717,25 @@
     </div>
   </section>
 
+  <section class="block" id="section-ai">
+    <div class="block-head">
+      <h2 id="tAiHead"></h2>
+      <span class="tag"></span>
+    </div>
+    <p class="block-sub" id="tAiSub"></p>
+    <div class="split-row">
+      <div id="ai-questions" class="questions-col"></div>
+      <div class="bar-with-label">
+        <span class="bar-label tone-good" id="aiBarLabel"></span>
+        <div class="segment-bar" id="aiLiveBar" aria-hidden="true">
+          <div class="bar-segment"></div>
+          <div class="bar-segment"></div>
+          <div class="bar-segment"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="actions">
     <button class="submit-btn" id="submitBtn" disabled></button>
     <span class="progress-note" id="progressNote"></span>
@@ -664,7 +743,7 @@
 
   <div id="results" hidden></div>
 
-  <footer><span id="tFooter"></span> <a href="mailto:niko@datagrow.org" style="color:inherit;">niko@datagrow.org</a></footer>
+  <footer><span id="tFooter"></span> <a href="mailto:niko@datagrow.org" style="color:inherit;">niko@datagrow.org</a> · <span id="tVersion"></span></footer>
 </div>
 
 <script>
@@ -672,6 +751,18 @@
   var NBSP = ' ';
   var BOOKING_URL = 'https://calendly.com/niko-datagrow/30min';
   var CONTACT_EMAIL = 'niko@datagrow.org';
+
+  // Version shown in the footer. Bump it with every published change and add a line to the
+  // changelog in README.md. Earlier versions are kept in their own folders (v1/ …).
+  var VERSION = '2.0';
+
+  // Link used in the 30-day retake reminder (calendar event).
+  var CHECK_URL = 'https://www.datagrow.org/ai-readiness-check';
+  var RETAKE_DAYS = 30;
+
+  // Mid-tier offer shown on the results page. Leave the price empty to show "ask for a quote";
+  // set it (e.g. '450 € HT' / '$490') to show a fixed price. One value per language.
+  var CLEANUP_PRICE = { en: '', fr: '' };
 
   // ---------------------------------------------------------------------------
   // All visible text, in English and French. Edit wording here.
@@ -681,17 +772,52 @@
       pageTitle: "AI? First, the data.",
       eyebrow: "DataGrow · Free readiness check",
       title: "AI? First, the data.",
-      lede: "Nine quick questions about how your business actually handles data day to day — no jargon, no technical setup. Answer honestly; there's no wrong score.",
-      metaTime: "~2 minutes",
-      metaYesNo: "Just answer Yes or No",
+      lede: "Twelve quick questions about how your business actually handles data day to day — and how AI already fits in. No jargon, no technical setup. Answer honestly; there's no wrong score.",
+      metaTime: "~3 minutes",
+      metaYesNo: "Yes or No, plus 3 quick choices",
       manualHead: "Manual work",
       manualSub: "Where hands-on effort is going right now.",
       qualityHead: "Data quality",
       qualitySub: "How much you can trust the numbers you already have.",
+      aiHead: "AI today",
+      aiSub: "How AI tools are used today, and with what rules. Pick the answer closest to how things really work.",
       manualBarTitle: "Manual work signal so far",
       qualityBarTitle: "Data quality signal so far",
+      aiBarTitle: "AI use signal so far",
       yes: "Yes", no: "No",
       tierGood: "Fine", tierWarn: "Some challenges", tierRisk: "Time and $ impacts",
+      aiTierGood: "Fine", aiTierWarn: "Some gaps", aiTierRisk: "Needs ground rules",
+      aiQuestions: [
+        { q: "What kind of information goes into public AI tools (ChatGPT, Gemini, Claude…) at work?",
+          options: { general: "General content only (no names, no figures)", sensitive: "Sometimes customer, employee or financial details", unsure: "Not sure", none: "We don't use AI tools" } },
+        { q: "How do you decide what goes into AI tools?",
+          options: { written: "I follow written guidance", self: "I decide for myself", supervisor: "I ask my manager or supervisor", none: "We don't use AI tools" } },
+        { q: "Is there a validation process for AI outputs that contain data (figures, tables, summaries)?",
+          options: { yes: "Yes, a defined check before they're used", informal: "Informal, it depends who", no: "No", none: "We don't use AI with our data" } }
+      ],
+      aiCaption: function(n, m){ return "<strong>" + n + " of " + m + "</strong> answers point to AI use without clear rules or checks."; },
+      pathHead: "Your path",
+      pathSub: "Clean data first, then automation, then AI. Here's where you are today.",
+      pathHere: "You are here",
+      stages: [
+        { name: "Clean up", desc: "Make your data trustworthy: one master file, no duplicates, shared formats." },
+        { name: "Automate", desc: "Stop retyping and rebuilding: connect files and tools, automate reports." },
+        { name: "Add AI", desc: "Use AI on top of solid data, with clear rules on what goes in." }
+      ],
+      aiRulesNote: "Your AI answers show gaps in rules or checks. Put basic ground rules in place now, whatever stage you're at.",
+      remindHead: "Want to see your progress?",
+      remindBody: "Add a reminder to retake the check in 30 days. It goes straight into your calendar; we don't collect any details.",
+      remindGoogle: "Add to Google Calendar",
+      remindIcs: "Other calendar (.ics)",
+      remindTitle: "Retake the DataGrow readiness check",
+      remindDesc: "30 days ago you took the DataGrow data & AI readiness check. Retake it to see what has changed: ",
+      remindFile: "datagrow-readiness-check-reminder.ics",
+      offerEyebrow: "Fixed-price option",
+      offerTitle: "Data clean-up pass",
+      offerBody: "I take one messy file (customers, products or orders), remove duplicates, fix formats and set simple rules so it stays clean. Usually about a week, with a short handover.",
+      offerQuote: "Fixed price, quoted after a quick look at your file",
+      offerBtn: "Ask about a clean-up pass →",
+      offerSubject: "Data clean-up pass",
       submit: "See my results",
       progress: function(a, t){ return a + " of " + t + " answered"; },
       footer: "Built by DataGrow · Questions?",
@@ -700,14 +826,14 @@
         "Do you copy and paste data between different spreadsheets, apps, or tools?",
         "Do you rebuild the same report, chart, or summary by hand on a regular schedule (weekly, monthly)?",
         "Do you check your numbers for mistakes by eye, rather than with formatting or other tools?",
-        "Do you or someone on your team spend several hours a week on repetitive data work like data entry, data formatting, or data filing?"
+        "Do you or someone on your team spend 3 hours or more a week on repetitive data work like data entry, data formatting, or data filing?"
       ],
       aiQuestion: "Are you using or have you tried AI (like ChatGPT, Gemini, or Claude) to help with a data or business task?",
       qualityQuestions: [
         "Is the same piece of information (like a customer's name or address) ever stored differently in different places?",
         "When you pull up a report, do you have to manually double-check or refresh it before you trust the numbers?",
         "Do duplicate entries, typos, or missing values show up often when you look through your data?",
-        "Do you or your team consistently name, format, or organize data (like dates, categories, or IDs)?"
+        "Do the same dates, categories or IDs get written in different ways, depending on who enters them or when? (e.g. 03/12 vs 3 Dec, “Client A” vs “client a”)"
       ],
       verdicts: {
         ready: {
@@ -754,7 +880,10 @@
         q3: "Agree on a few simple rules with your team: one date format, one list of categories, one way to name customers.",
         g1: "Pick one recurring report and time how long it takes — that's your baseline for measuring future gains.",
         g2: "Write down the 3 numbers you check most often to run the business. A simple dashboard with just those can save time every week.",
-        g3: "Your basics are solid, so this is a good moment to try AI on a real task — for example, summarising customer feedback or drafting replies."
+        g3: "Your basics are solid, so this is a good moment to try AI on a real task — for example, summarising customer feedback or drafting replies.",
+        a0: "Make a short “never paste” list (customer names, salaries, bank details, contracts) and pin it where your team uses AI. Personal data is covered by GDPR whatever tool it goes into.",
+        a1: "Write a one-page AI rule: which tools are OK, what can go in, who to ask when unsure. An hour's work, and a first step towards GDPR and EU AI Act basics.",
+        a2: "Set one simple validation step: before an AI output with figures goes to a client or into a decision, someone checks it against your own file. Clean data is what makes that check quick."
       },
       retake: "Retake the check",
       pdfSubline: function(d){ return "DataGrow · Free readiness check · Results generated " + d; },
@@ -773,17 +902,52 @@
       pageTitle: "L’IA" + NBSP + "? D’abord, les données.",
       eyebrow: "DataGrow · Test gratuit",
       title: "L’IA" + NBSP + "? D’abord, les données.",
-      lede: "Neuf questions rapides sur la façon dont votre entreprise gère réellement ses données au quotidien — sans jargon, sans installation. Répondez franchement" + NBSP + ": il n’y a pas de mauvais score.",
-      metaTime: "~2 minutes",
-      metaYesNo: "Répondez simplement par Oui ou Non",
+      lede: "Douze questions rapides sur la façon dont votre entreprise gère réellement ses données au quotidien — et sur la place qu’y prend déjà l’IA. Sans jargon, sans installation. Répondez franchement" + NBSP + ": il n’y a pas de mauvais score.",
+      metaTime: "~3 minutes",
+      metaYesNo: "Oui ou Non, plus 3" + NBSP + "choix rapides",
       manualHead: "Tâches répétitives",
       manualSub: "Doubles saisies, copier-coller, rapports préparés à la main" + NBSP + ": là où part votre temps aujourd’hui.",
       qualityHead: "Fiabilité des données",
       qualitySub: "Informations dispersées, doublons, erreurs" + NBSP + ": à quel point pouvez-vous vous fier à vos chiffres" + NBSP + "?",
+      aiHead: "L’IA aujourd’hui",
+      aiSub: "Comment les outils d’IA sont utilisés aujourd’hui, et avec quelles règles. Choisissez la réponse la plus proche de la réalité.",
       manualBarTitle: "Indicateur de tâches répétitives",
       qualityBarTitle: "Indicateur de fiabilité des données",
+      aiBarTitle: "Indicateur d’usage de l’IA",
       yes: "Oui", no: "Non",
       tierGood: "Sous contrôle", tierWarn: "À surveiller", tierRisk: "Prioritaire",
+      aiTierGood: "Sous contrôle", aiTierWarn: "Quelques failles", aiTierRisk: "À encadrer",
+      aiQuestions: [
+        { q: "Quel type d’informations mettez-vous dans les outils d’IA grand public (ChatGPT, Gemini, Claude…) au travail" + NBSP + "?",
+          options: { general: "Uniquement du contenu général (ni noms, ni chiffres)", sensitive: "Parfois des informations sur des clients, des salariés ou des chiffres financiers", unsure: "Je ne sais pas", none: "Nous n’utilisons pas d’outils d’IA" } },
+        { q: "Comment décidez-vous de ce que vous mettez dans les outils d’IA" + NBSP + "?",
+          options: { written: "Je suis des consignes écrites", self: "Je décide moi-même", supervisor: "Je demande à mon responsable", none: "Nous n’utilisons pas d’outils d’IA" } },
+        { q: "Existe-t-il une procédure de validation pour les résultats de l’IA qui contiennent des données (chiffres, tableaux, synthèses)" + NBSP + "?",
+          options: { yes: "Oui, une vérification définie avant utilisation", informal: "Informelle, ça dépend de qui", no: "Non", none: "Nous n’utilisons pas l’IA avec nos données" } }
+      ],
+      aiCaption: function(n, m){ return "<strong>" + n + (n > 1 ? " réponses" : " réponse") + " sur " + m + "</strong> " + (n > 1 ? "indiquent" : "indique") + " un usage de l’IA sans règles ni vérifications claires."; },
+      pathHead: "Votre parcours",
+      pathSub: "D’abord des données fiables, puis l’automatisation, puis l’IA. Voici où vous en êtes aujourd’hui.",
+      pathHere: "Vous êtes ici",
+      stages: [
+        { name: "Fiabiliser", desc: "Des données dignes de confiance" + NBSP + ": un fichier maître, sans doublons, des formats communs." },
+        { name: "Automatiser", desc: "Fini les ressaisies et les rapports refaits à la main" + NBSP + ": relier fichiers et outils, automatiser les rapports." },
+        { name: "Ajouter l’IA", desc: "Utiliser l’IA sur des données solides, avec des règles claires sur ce qu’on y met." }
+      ],
+      aiRulesNote: "Vos réponses sur l’IA montrent des manques de règles ou de vérifications. Posez dès maintenant quelques règles de base, quelle que soit votre étape.",
+      remindHead: "Envie de mesurer vos progrès" + NBSP + "?",
+      remindBody: "Ajoutez un rappel pour refaire le test dans 30" + NBSP + "jours. Il va directement dans votre agenda" + NBSP + ": nous ne collectons aucune donnée.",
+      remindGoogle: "Ajouter à Google Agenda",
+      remindIcs: "Autre agenda (.ics)",
+      remindTitle: "Refaire le test DataGrow",
+      remindDesc: "Il y a 30 jours, vous avez fait le test données & IA de DataGrow. Refaites-le pour voir ce qui a changé" + NBSP + ": ",
+      remindFile: "rappel-test-datagrow.ics",
+      offerEyebrow: "Option à prix fixe",
+      offerTitle: "Nettoyage de données",
+      offerBody: "Je prends un fichier en désordre (clients, produits ou commandes), je supprime les doublons, j’harmonise les formats et je pose des règles simples pour qu’il reste propre. En général une semaine environ, avec une courte passation.",
+      offerQuote: "Prix fixe, établi après un rapide coup d’œil à votre fichier",
+      offerBtn: "Demander un nettoyage de données →",
+      offerSubject: "Nettoyage de données",
       submit: "Voir mes résultats",
       progress: function(a, t){ return "Réponses" + NBSP + ": " + a + " / " + t; },
       footer: "Conçu par DataGrow · Des questions" + NBSP + "?",
@@ -792,14 +956,14 @@
         "Faites-vous du copier-coller de données entre différents fichiers Excel, applications ou logiciels" + NBSP + "?",
         "Préparez-vous à la main le même rapport, graphique ou récapitulatif chaque semaine ou chaque mois" + NBSP + "?",
         "Vérifiez-vous vos chiffres à l’œil pour repérer les erreurs, plutôt qu’avec une mise en forme ou des contrôles automatiques" + NBSP + "?",
-        "Vous-même ou quelqu’un de votre équipe passez-vous plusieurs heures par semaine sur Excel pour des tâches répétitives (saisie, mise en forme, classement)" + NBSP + "?"
+        "Vous-même ou quelqu’un de votre équipe passez-vous 3" + NBSP + "heures ou plus par semaine sur Excel pour des tâches répétitives (saisie, mise en forme, classement)" + NBSP + "?"
       ],
       aiQuestion: "Utilisez-vous ou avez-vous déjà essayé l’IA (ChatGPT, Gemini, Claude…) pour une tâche liée aux données ou à votre activité" + NBSP + "?",
       qualityQuestions: [
         "Une même information (le nom d’un client, un chiffre, une adresse) existe-t-elle en plusieurs versions différentes selon les fichiers" + NBSP + "?",
         "Quand vous ouvrez un rapport, devez-vous le revérifier ou tout recompter avant de faire confiance aux chiffres" + NBSP + "?",
         "Trouvez-vous souvent des doublons, des erreurs de saisie ou des informations manquantes dans vos fichiers" + NBSP + "?",
-        "Vos données sont-elles rangées de façon cohérente — mêmes noms, mêmes formats de dates, mêmes catégories pour toute l’équipe" + NBSP + "?"
+        "Une même date, catégorie ou référence est-elle saisie de différentes façons, selon qui la saisit ou quand" + NBSP + "? (ex." + NBSP + "03/12 ou 3" + NBSP + "déc., «" + NBSP + "Client A" + NBSP + "» ou «" + NBSP + "client a" + NBSP + "»)"
       ],
       verdicts: {
         ready: {
@@ -846,7 +1010,10 @@
         q3: "Fixez quelques règles simples avec votre équipe" + NBSP + ": un seul format de date, une seule liste de catégories, une seule façon de nommer les clients.",
         g1: "Choisissez un rapport récurrent et chronométrez-le — c’est votre point de départ pour mesurer les gains à venir.",
         g2: "Notez les 3 chiffres que vous consultez le plus pour piloter votre activité. Un tableau de bord simple avec seulement ceux-là peut vous faire gagner du temps chaque semaine.",
-        g3: "Vos bases sont solides" + NBSP + ": c’est le bon moment pour tester l’IA sur une vraie tâche — par exemple résumer les avis clients ou préparer des réponses."
+        g3: "Vos bases sont solides" + NBSP + ": c’est le bon moment pour tester l’IA sur une vraie tâche — par exemple résumer les avis clients ou préparer des réponses.",
+        a0: "Faites une courte liste «" + NBSP + "à ne jamais coller" + NBSP + "» (noms de clients, salaires, coordonnées bancaires, contrats) et affichez-la là où votre équipe utilise l’IA. Les données personnelles relèvent du RGPD, quel que soit l’outil.",
+        a1: "Rédigez une règle d’usage de l’IA sur une page" + NBSP + ": quels outils sont autorisés, ce qu’on peut y mettre, qui consulter en cas de doute. Une heure de travail, et un premier pas vers les bases du RGPD et de l’AI Act européen.",
+        a2: "Fixez une étape de validation simple" + NBSP + ": avant qu’un résultat de l’IA contenant des chiffres parte chez un client ou serve à une décision, quelqu’un le vérifie avec votre propre fichier. Ce sont des données propres qui rendent cette vérification rapide."
       },
       retake: "Refaire le test",
       pdfSubline: function(d){ return "DataGrow · Test gratuit · Résultats du " + d; },
@@ -902,6 +1069,13 @@
     else tone = 'risk';
     return {tone: tone, label: tierLabel(tone)};
   }
+  // AI today: 0 = Fine, 1 = Some gaps, 2-3 = Needs ground rules. Own labels, since
+  // "Time and $ impacts" doesn't describe AI risk.
+  function aiTier(risk){
+    var tone = risk === 0 ? 'good' : (risk === 1 ? 'warn' : 'risk');
+    var t = T();
+    return {tone: tone, label: tone === 'good' ? t.aiTierGood : (tone === 'warn' ? t.aiTierWarn : t.aiTierRisk)};
+  }
 
   // "Reversed" questions score the opposite way: a "No" counts toward the opportunity/risk total.
   var MANUAL_COUNT = 5;
@@ -923,16 +1097,32 @@
   }
   function qualityQuestions(){ return T().qualityQuestions; }
 
-  // For quality questions, "Yes" indicates a quality problem (risk) — except index 3
-  // (the consistency question), where answering "No" is what signals risk.
-  var qualityReversed = [false, false, false, true];
+  // For quality questions, "Yes" indicates a quality problem (risk). All four are worded the
+  // same way, so none are reversed (the consistency question was flipped in Dec 2026).
+  var qualityReversed = [false, false, false, false];
 
   var answers = {}; // key -> 'yes' | 'no'
   var lastResult = null; // remembered so results can be redrawn when the language changes
 
   var manualLen = MANUAL_COUNT + (INCLUDE_AI_QUESTION ? 1 : 0);
   var qualityLen = 4;
-  var totalQuestions = manualLen + qualityLen;
+  // AI today (added in v2.0): "Yes" always signals a risk, so no reversed flags needed.
+  // These three are multiple choice: answers are option ids, not yes/no.
+  // AI_ORDER sets the display order; AI_RISK lists the options that count as a risk.
+  var aiLen = 3;
+  var AI_ORDER = [
+    ['general', 'sensitive', 'unsure', 'none'],
+    ['written', 'self', 'supervisor', 'none'],
+    ['yes', 'informal', 'no', 'none']
+  ];
+  var AI_RISK = [
+    ['sensitive', 'unsure'],
+    ['self'],
+    ['informal', 'no']
+  ];
+  function isAiRisk(k){ var v = answers['a' + k]; return v !== undefined && AI_RISK[k].indexOf(v) !== -1; }
+  function aiQuestionsList(){ return T().aiQuestions.map(function(x){ return x.q; }); }
+  var totalQuestions = manualLen + qualityLen + aiLen;
 
   function buildQuestion(container, key, index){
     var row = document.createElement('div');
@@ -950,13 +1140,26 @@
   for (var i = 0; i < manualLen; i++) buildQuestion(manualContainer, 'm' + i, i + 1);
   var qualityContainer = document.getElementById('quality-questions');
   for (var j = 0; j < qualityLen; j++) buildQuestion(qualityContainer, 'q' + j, manualLen + j + 1);
+  function buildChoice(container, key, index, optionIds){
+    var row = document.createElement('div');
+    row.className = 'q';
+    row.innerHTML =
+      '<div class="q-text"><span class="q-num">' + index + '</span><span class="q-label" id="' + key + '-text"></span></div>' +
+      '<div class="choices" role="group">' + optionIds.map(function(id){
+        return '<button type="button" class="choice" data-key="' + key + '" data-val="' + id + '" id="' + key + '-' + id + '" aria-pressed="false"></button>';
+      }).join('') + '</div>';
+    container.appendChild(row);
+  }
+  var aiContainer = document.getElementById('ai-questions');
+  for (var a = 0; a < aiLen; a++) buildChoice(aiContainer, 'a' + a, manualLen + qualityLen + a + 1, AI_ORDER[a]);
 
   var submitBtn = document.getElementById('submitBtn');
   var progressNote = document.getElementById('progressNote');
 
   // Section number tags stay correct whether or not the parked AI question is included.
   document.querySelector('#section-manual .tag').textContent = '1–' + manualLen;
-  document.querySelector('#section-quality .tag').textContent = (manualLen + 1) + '–' + totalQuestions;
+  document.querySelector('#section-quality .tag').textContent = (manualLen + 1) + '–' + (manualLen + qualityLen);
+  document.querySelector('#section-ai .tag').textContent = (manualLen + qualityLen + 1) + '–' + totalQuestions;
 
   function setText(id, text){ var el = document.getElementById(id); if (el) el.textContent = text; }
 
@@ -974,12 +1177,20 @@
     setText('tManualSub', t.manualSub);
     setText('tQualityHead', t.qualityHead);
     setText('tQualitySub', t.qualitySub);
+    setText('tAiHead', t.aiHead);
+    setText('tAiSub', t.aiSub);
     setText('tFooter', t.footer);
+    setText('tVersion', 'v' + VERSION);
     submitBtn.textContent = t.submit;
     document.getElementById('manualLiveBar').title = t.manualBarTitle;
     document.getElementById('qualityLiveBar').title = t.qualityBarTitle;
+    document.getElementById('aiLiveBar').title = t.aiBarTitle;
     manualQuestions().forEach(function(text, i){ setText('m' + i + '-text', text); });
     qualityQuestions().forEach(function(text, i){ setText('q' + i + '-text', text); });
+    T().aiQuestions.forEach(function(item, i){
+      setText('a' + i + '-text', item.q);
+      AI_ORDER[i].forEach(function(id){ setText('a' + i + '-' + id, item.options[id]); });
+    });
     document.querySelectorAll('.toggle button.yes').forEach(function(b){ b.textContent = t.yes; });
     document.querySelectorAll('.toggle button.no').forEach(function(b){ b.textContent = t.no; });
     document.querySelectorAll('.lang-switch button').forEach(function(b){
@@ -988,6 +1199,7 @@
     updateProgress();
     updateManualLiveBar();
     updateQualityLiveBar();
+    updateAiLiveBar();
     if (lastResult && !document.getElementById('results').hidden){
       showResults(lastResult.opportunity, lastResult.confidence, lastResult.usingAI, lastResult.messyCount, true);
     }
@@ -1003,16 +1215,18 @@
     });
   });
 
-  document.querySelectorAll('.toggle button').forEach(function(btn){
+  document.querySelectorAll('button[data-key]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-key');
       var val = btn.getAttribute('data-val');
       answers[key] = val;
-      document.getElementById(key + '-yes').setAttribute('aria-pressed', String(val === 'yes'));
-      document.getElementById(key + '-no').setAttribute('aria-pressed', String(val === 'no'));
+      document.querySelectorAll('button[data-key="' + key + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-val') === val));
+      });
       updateProgress();
       updateQualityLiveBar();
       updateManualLiveBar();
+      updateAiLiveBar();
     });
   });
 
@@ -1066,6 +1280,24 @@
     });
   }
 
+  function aiRiskCount(){
+    var n = 0;
+    for (var k = 0; k < aiLen; k++){ if (isAiRisk(k)) n++; }
+    return n;
+  }
+
+  // Live, segmented bar next to the AI today questions (3 segments = 3 questions).
+  function updateAiLiveBar(){
+    var answeredCount = 0;
+    for (var k = 0; k < aiLen; k++){ if (answers['a' + k] !== undefined) answeredCount++; }
+    var t = aiTier(aiRiskCount());
+    setBarLabel('aiBarLabel', t.tone, t.label);
+    var color = 'var(--' + t.tone + ')';
+    document.querySelectorAll('#aiLiveBar .bar-segment').forEach(function(seg, i){
+      seg.style.background = i < answeredCount ? color : 'var(--surface-2)';
+    });
+  }
+
   submitBtn.addEventListener('click', function(){
     var opportunity = 0;
     for (var i = 0; i < manualLen; i++){
@@ -1103,9 +1335,17 @@
     else { verdictKey = 'good'; tone = 'good'; }
     var verdict = t.verdicts[verdictKey];
 
+    // Where they are on the path: 0 Clean up, 1 Automate, 2 Add AI.
+    var stageIndex = (verdictKey === 'cleanup' || verdictKey === 'hidden') ? 0 : (verdictKey === 'ready' ? 1 : 2);
+    var aiRisk = aiRiskCount();
+    var aiT = aiTier(aiRisk);
+
     // Tailored next steps: one per answer that flags a problem, data-quality fixes first when the
     // verdict says to clean up; topped up with general steps so there are always 2–3.
+    // If any AI answer flags a risk, one AI step always makes the list (first, at the AI stage).
     function pickNextSteps(){
+      var aiKeys = [];
+      for (var x = 0; x < aiLen; x++){ if (isAiRisk(x)) aiKeys.push('a' + x); }
       var manualKeys = [], qualityKeys = [];
       for (var i = 0; i < MANUAL_COUNT; i++){
         var a = answers['m' + i];
@@ -1120,7 +1360,10 @@
       var secondary = qualityFirst ? manualKeys : qualityKeys;
       // Up to two from the main problem area, then one from the other, then the rest.
       var order = primary.slice(0, 2).concat(secondary.slice(0, 1), primary.slice(2), secondary.slice(1));
-      var picked = order.slice(0, 3);
+      var picked;
+      if (aiKeys.length && stageIndex === 2) picked = aiKeys.slice(0, 2).concat(order).slice(0, 3);
+      else if (aiKeys.length) picked = order.slice(0, 2).concat(aiKeys.slice(0, 1));
+      else picked = order.slice(0, 3);
       var fillers = ['g1', 'g2', 'g3'];
       if (verdictKey === 'good') picked = picked.concat(['g3']);
       for (var k = 0; picked.length < 3 && k < fillers.length; k++){
@@ -1147,6 +1390,10 @@
         items.push({ group: 'q', text: text, label: a === 'yes' ? t.yes : t.no,
           tone: isRiskDirection ? 'risk' : 'good' });
       });
+      t.aiQuestions.forEach(function(item, k){
+        items.push({ group: 'a', text: item.q, label: item.options[answers['a' + k]],
+          tone: isAiRisk(k) ? 'risk' : 'good' });
+      });
       return items;
     }
     var items = answerItems();
@@ -1159,12 +1406,43 @@
     var wasExpanded = isRedraw && document.getElementById('recapToggle') &&
       document.getElementById('recapToggle').getAttribute('aria-expanded') === 'true';
 
+    var pathHtml =
+      '<div class="path">' +
+        '<h3>' + t.pathHead + '</h3>' +
+        '<p class="path-sub">' + t.pathSub + '</p>' +
+        '<ol class="path-steps">' + t.stages.map(function(s, i){
+          var state = i < stageIndex ? 'done' : (i === stageIndex ? 'current' : 'todo');
+          return '<li class="path-step path-step--' + state + '"' + (state === 'current' ? ' aria-current="step"' : '') + '>' +
+            '<span class="path-num">' + (i + 1) + '</span>' +
+            '<span class="path-name">' + s.name + '</span>' +
+            (state === 'current' ? '<span class="path-here">' + t.pathHere + '</span>' : '') +
+            '<span class="path-desc">' + s.desc + '</span>' +
+          '</li>';
+        }).join('') + '</ol>' +
+        (aiT.tone !== 'good' ? '<p class="path-note">' + t.aiRulesNote + '</p>' : '') +
+      '</div>';
+
+    // 30-day reminder: a calendar event the visitor saves themselves. Nothing is sent to us.
+    var remindDate = new Date(Date.now() + RETAKE_DAYS * 864e5);
+    function ymd(d){ return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+    var remindStart = ymd(remindDate);
+    var remindEnd = ymd(new Date(remindDate.getTime() + 864e5));
+    var checkLink = CHECK_URL + '?lang=' + LANG;
+    var gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(t.remindTitle) +
+      '&dates=' + remindStart + '/' + remindEnd +
+      '&details=' + encodeURIComponent(t.remindDesc + checkLink);
+
+    var price = CLEANUP_PRICE[LANG];
+    var offerMail = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(t.offerSubject);
+
     results.innerHTML =
       '<div class="verdict" style="background:' + toneSoft[tone] + ';border-color:transparent;">' +
         '<span class="verdict-eyebrow" style="color:' + toneColor[tone] + ';">' + verdict.eyebrow + '</span>' +
         '<h2>' + verdict.title + '</h2>' +
         '<p>' + verdict.body + '</p>' +
       '</div>' +
+      pathHtml +
       '<div class="meters">' +
         '<div class="gradient-row">' +
           '<div class="gradient-label"><span>' + t.manualHead + '</span><span class="tier-pill tier-pill--' + mTier.tone + '">' + mTier.label + '</span></div>' +
@@ -1175,6 +1453,11 @@
           '<div class="gradient-label"><span>' + t.qualityHead + '</span><span class="tier-pill tier-pill--' + qTier.tone + '">' + qTier.label + '</span></div>' +
           '<div class="meter-track"><div class="meter-fill" id="qualityFill" style="background:var(--' + qTier.tone + ');' + (isRedraw ? 'width:' + (risk / confMax * 100) + '%;' : '') + '"></div></div>' +
           '<span class="meter-caption">' + t.qualityCaption(risk, confMax) + '</span>' +
+        '</div>' +
+        '<div class="gradient-row">' +
+          '<div class="gradient-label"><span>' + t.aiHead + '</span><span class="tier-pill tier-pill--' + aiT.tone + '">' + aiT.label + '</span></div>' +
+          '<div class="meter-track"><div class="meter-fill" id="aiFill" style="background:var(--' + aiT.tone + ');' + (isRedraw ? 'width:' + (aiRisk / aiLen * 100) + '%;' : '') + '"></div></div>' +
+          '<span class="meter-caption">' + t.aiCaption(aiRisk, aiLen) + '</span>' +
         '</div>' +
         (INCLUDE_AI_QUESTION ?
           '<div class="fyi-row">' +
@@ -1203,10 +1486,25 @@
           t.download +
         '</button>' +
       '</div>' +
+      '<div class="remind">' +
+        '<h3>' + t.remindHead + '</h3>' +
+        '<p>' + t.remindBody + '</p>' +
+        '<div class="remind-btns">' +
+          '<a class="remind-btn" href="' + gcalUrl + '" target="_blank" rel="noopener">' + t.remindGoogle + '</a>' +
+          '<button type="button" class="remind-btn" id="icsBtn">' + t.remindIcs + '</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="cta">' +
         '<p>' + t.cta + '</p>' +
         '<a class="book-btn" href="' + BOOKING_URL + '" target="_blank" rel="noopener">' + t.bookBtn + '</a>' +
         '<span class="cta-alt">' + t.ctaAlt + ' <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a></span>' +
+      '</div>' +
+      '<div class="offer">' +
+        '<span class="offer-eyebrow">' + t.offerEyebrow + '</span>' +
+        '<h3>' + t.offerTitle + '</h3>' +
+        '<p>' + t.offerBody + '</p>' +
+        '<p class="offer-price">' + (price ? price : t.offerQuote) + '</p>' +
+        '<a class="offer-btn" href="' + offerMail + '">' + t.offerBtn + '</a>' +
       '</div>' +
       '<button class="retake" id="retakeBtn">' + t.retake + '</button>';
 
@@ -1218,11 +1516,40 @@
       requestAnimationFrame(function(){
         document.getElementById('manualFill').style.width = (messyCount / oppMax * 100) + '%';
         document.getElementById('qualityFill').style.width = (risk / confMax * 100) + '%';
+        document.getElementById('aiFill').style.width = (aiRisk / aiLen * 100) + '%';
       });
     }
 
     document.getElementById('downloadPdfBtn').addEventListener('click', function(){
       generatePDF();
+    });
+
+    // .ics reminder for Outlook, Apple Calendar and others.
+    document.getElementById('icsBtn').addEventListener('click', function(){
+      function esc(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+      var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      var ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DataGrow//Readiness check//' + LANG.toUpperCase(),
+        'BEGIN:VEVENT',
+        'UID:' + stamp + '-' + Math.random().toString(36).slice(2) + '@datagrow.org',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + remindStart,
+        'DTEND;VALUE=DATE:' + remindEnd,
+        'SUMMARY:' + esc(t.remindTitle),
+        'DESCRIPTION:' + esc(t.remindDesc + checkLink),
+        'URL:' + checkLink,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      if (window.claude && typeof window.claude.use === 'function'){
+        window.claude.use('downloads').then(function(d){ if (d) d.save({ filename: t.remindFile, data: blob }); }).catch(function(){});
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement('a');
+      link.href = url; link.download = t.remindFile;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
     });
 
     document.getElementById('recapToggle').addEventListener('click', function(){
@@ -1269,12 +1596,12 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(120, 130, 123);
-      doc.text(t.pdfSubline(new Date().toLocaleDateString(t.dateLocale)), margin, y);
+      doc.text(t.pdfSubline(new Date().toLocaleDateString(t.dateLocale)) + ' · v' + VERSION, margin, y);
       y += 14;
 
       doc.setDrawColor(221, 228, 218);
       doc.line(margin, y, pageWidth - margin, y);
-      y += 18;
+      y += 15;
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(8.5);
@@ -1294,11 +1621,30 @@
       doc.setTextColor(92, 106, 96);
       var bodyLines = doc.splitTextToSize(verdict.body, maxWidth);
       doc.text(bodyLines, margin, y);
-      y += bodyLines.length * 12.5 + 16;
+      y += bodyLines.length * 12.5 + 8;
+
+      // Path: the three stage names with the current one bold (kept to one line so the report
+      // stays on one page; the AI next step covers the "no rules" warning).
+      var px = margin;
+      t.stages.forEach(function(s, i){
+        var label = (i + 1) + '. ' + s.name;
+        doc.setFont('helvetica', i === stageIndex ? 'bold' : 'normal');
+        doc.setFontSize(9.5);
+        if (i === stageIndex) doc.setTextColor(31, 122, 77); else doc.setTextColor(150, 158, 152);
+        doc.text(label, px, y);
+        px += doc.getTextWidth(label);
+        if (i < t.stages.length - 1){
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(150, 158, 152);
+          doc.text('  >  ', px, y);
+          px += doc.getTextWidth('  >  ');
+        }
+      });
+      y += 18;
 
       doc.setDrawColor(221, 228, 218);
       doc.line(margin, y, pageWidth - margin, y);
-      y += 18;
+      y += 15;
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10.5);
@@ -1308,7 +1654,8 @@
 
       var glanceRows = [
         [t.manualHead, messyCount + ' / ' + oppMax, mTier.label],
-        [t.qualityHead, risk + ' / ' + confMax, qTier.label]
+        [t.qualityHead, risk + ' / ' + confMax, qTier.label],
+        [t.aiHead, aiRisk + ' / ' + aiLen, aiT.label]
       ];
 
       doc.setFontSize(9.5);
@@ -1320,13 +1667,13 @@
         doc.text(r[1], margin + 160, y);
         doc.setFont('helvetica', 'bold');
         doc.text(r[2], margin + 245, y);
-        y += 16;
+        y += 14;
       });
 
       y += 8;
       doc.setDrawColor(221, 228, 218);
       doc.line(margin, y, pageWidth - margin, y);
-      y += 18;
+      y += 15;
 
       // Next steps
       doc.setFont('helvetica', 'bold');
@@ -1349,7 +1696,7 @@
       y += 6;
       doc.setDrawColor(221, 228, 218);
       doc.line(margin, y, pageWidth - margin, y);
-      y += 18;
+      y += 15;
 
       // "Your answers" recap — two columns (Manual work / Data quality), kept compact so the
       // whole report stays on one page.
@@ -1363,8 +1710,8 @@
       var colWidth = (maxWidth - colGap) / 2;
       var pdfToneColors = { good: [31, 122, 77], risk: [178, 58, 58], neutral: [120, 130, 123] };
 
-      function drawAnswerColumn(heading, colItems, x){
-        var cy = recapTop;
+      function drawAnswerColumn(heading, colItems, x, startY){
+        var cy = startY || recapTop;
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8.5);
         doc.setTextColor(HEAD_RGB[0], HEAD_RGB[1], HEAD_RGB[2]);
@@ -1381,14 +1728,18 @@
           doc.setFontSize(8);
           var c = pdfToneColors[item.tone];
           doc.setTextColor(c[0], c[1], c[2]);
-          doc.text(item.label, x, cy);
-          cy += 13;
+          // Multiple-choice answers can be long, so they wrap like the question text.
+          var labelLines = doc.splitTextToSize(item.label, colWidth);
+          doc.text(labelLines, x, cy);
+          cy += (labelLines.length - 1) * 9.5 + 11.5;
         });
         return cy;
       }
 
       var leftEnd = drawAnswerColumn(t.manualHead, items.filter(function(it){ return it.group === 'm'; }), margin);
       var rightEnd = drawAnswerColumn(t.qualityHead, items.filter(function(it){ return it.group === 'q'; }), margin + colWidth + colGap);
+      // AI today goes under Data quality in the right column (it's the shorter one).
+      rightEnd = drawAnswerColumn(t.aiHead, items.filter(function(it){ return it.group === 'a'; }), margin + colWidth + colGap, rightEnd + 4);
       y = Math.max(leftEnd, rightEnd) + 6;
 
       doc.setDrawColor(221, 228, 218);
@@ -1396,11 +1747,13 @@
       y += 16;
 
       var pageHeight = doc.internal.pageSize.getHeight();
-      if (y > pageHeight - 95){ doc.addPage(); y = 50; }
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(92, 106, 96);
       var closingLines = doc.splitTextToSize(t.pdfClosing, maxWidth);
+      // Room needed for the closing text, booking button and link line below it.
+      var closingNeed = closingLines.length * 11.5 + 4 + 4 + 26 + 13 + 6;
+      if (y + closingNeed > pageHeight - 28){ doc.addPage(); y = 50; }
       doc.text(closingLines, margin, y);
       y += closingLines.length * 11.5 + 4;
       // Booking "button": deep brand pink box with white text, the whole box clickable.
@@ -1458,10 +1811,11 @@
     document.getElementById('retakeBtn').addEventListener('click', function(){
       answers = {};
       lastResult = null;
-      document.querySelectorAll('.toggle button').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      document.querySelectorAll('button[data-key]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
       updateProgress();
       updateQualityLiveBar();
       updateManualLiveBar();
+      updateAiLiveBar();
       results.hidden = true;
       results.innerHTML = '';
       document.getElementById('submitBtn').parentElement.hidden = false;

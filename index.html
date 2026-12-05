@@ -648,7 +648,22 @@
     display:block;margin-bottom:6px;font-family:"IBM Plex Mono", ui-monospace, monospace;font-size:11.5px;
     letter-spacing:0.06em;text-transform:uppercase;color:var(--quality);
   }
-  .offer .offer-price{font-weight:700;color:var(--ink);}
+  .offer-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 10px;}
+  .offer-option{
+    display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;
+    border:1px solid var(--line);border-top:3px solid var(--quality);background:var(--surface);
+  }
+  .offer-option--optional{border-top-color:var(--ink-faint);}
+  .offer-step{
+    align-self:flex-start;font-family:"IBM Plex Mono", ui-monospace, monospace;font-size:10.5px;
+    letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .offer-name{font-weight:700;font-size:15.5px;color:var(--ink);}
+  .offer-amount{font-weight:700;font-size:15px;color:var(--quality);}
+  .offer-desc{font-size:13px;line-height:1.5;color:var(--ink-muted);margin-bottom:6px;}
+  .offer-option .offer-btn{margin-top:auto;align-self:flex-start;}
+  .offer .offer-vat{margin:0;font-size:12px;color:var(--ink-faint);}
+  @media (max-width:560px){ .offer-options{grid-template-columns:1fr;} }
   .offer-btn{
     display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:11px;
     font-size:14px;font-weight:700;text-decoration:none;color:var(--quality);border:1.5px solid var(--quality);
@@ -754,7 +769,7 @@
 
   // Version shown in the footer. Bump it with every published change and add a line to the
   // changelog in README.md. Earlier versions are kept in their own folders (v1/ …).
-  var VERSION = '2.1';
+  var VERSION = '2.2';
 
   // Page linked from the 30-day retake reminder, one per language. These are the site pages
   // whose embed already sets the language (?lang=en / ?lang=fr on the tool's own address).
@@ -764,9 +779,9 @@
   };
   var RETAKE_DAYS = 30;
 
-  // Mid-tier offer shown on the results page. Leave the price empty to show "ask for a quote";
-  // set it (e.g. '450 € HT' / '$490') to show a fixed price. One value per language.
-  var CLEANUP_PRICE = { en: '', fr: '' };
+  // Paid next steps shown on the results page (since v2.2): the €49 file review and the €290
+  // review session that every project starts with. Names, prices and text are in STRINGS
+  // (offers); each button opens an email with the visitor's result filled in.
 
   // ---------------------------------------------------------------------------
   // All visible text, in English and French. Edit wording here.
@@ -816,12 +831,19 @@
       remindTitle: "Retake the DataGrow readiness check",
       remindDesc: "30 days ago you took the DataGrow data & AI readiness check. Retake it to see what has changed: ",
       remindFile: "datagrow-readiness-check-reminder.ics",
-      offerEyebrow: "Fixed-price option",
-      offerTitle: "Data clean-up pass",
-      offerBody: "I take one messy file (customers, products or orders), remove duplicates, fix formats and set simple rules so it stays clean. Usually about a week, with a short handover.",
-      offerQuote: "Fixed price, quoted after a quick look at your file",
-      offerBtn: "Ask about a clean-up pass →",
-      offerSubject: "Data clean-up pass",
+      offerEyebrow: "Fixed-price next steps",
+      offerTitle: "Want an expert eye on your files?",
+      offerBody: "Every project starts with a Quick data review, and its fee is credited against the project. Not sure yet? Start with a Quick file review.",
+      offers: [
+        { step: "Step 1 · optional", name: "Quick file review", price: "€49",
+          desc: "Send one file. Within 48 working hours: a 10-minute video or one-page note with the 3 biggest issues and how to fix them.",
+          btn: "Ask for a quick file review →", subject: "Quick file review" },
+        { step: "Step 2 · before every project", name: "Quick data review", price: "€290",
+          desc: "A 90-minute working session on your files, then a 2-page plan: what to fix first, with time and price for each fix.",
+          btn: "Book a quick data review →", subject: "Quick data review" }
+      ],
+      offerMailIntro: "Hello Nicholas, I've just taken the readiness check. My result:",
+      offerVat: "VAT not applicable, art. 293 B of the French tax code (CGI).",
       submit: "See my results",
       progress: function(a, t){ return a + " of " + t + " answered"; },
       footer: "Built by DataGrow · Questions?",
@@ -946,12 +968,19 @@
       remindTitle: "Refaire le test DataGrow",
       remindDesc: "Il y a 30 jours, vous avez fait le test données & IA de DataGrow. Refaites-le pour voir ce qui a changé" + NBSP + ": ",
       remindFile: "rappel-test-datagrow.ics",
-      offerEyebrow: "Option à prix fixe",
-      offerTitle: "Nettoyage de données",
-      offerBody: "Je prends un fichier en désordre (clients, produits ou commandes), je supprime les doublons, j’harmonise les formats et je pose des règles simples pour qu’il reste propre. En général une semaine environ, avec une courte passation.",
-      offerQuote: "Prix fixe, établi après un rapide coup d’œil à votre fichier",
-      offerBtn: "Demander un nettoyage de données →",
-      offerSubject: "Nettoyage de données",
+      offerEyebrow: "Prochaines étapes à prix fixe",
+      offerTitle: "Un regard d’expert sur vos fichiers" + NBSP + "?",
+      offerBody: "Chaque projet commence par un bilan express, et son montant est déduit du projet. Pas encore sûr" + NBSP + "? Commencez par un avis express.",
+      offers: [
+        { step: "Étape 1 · facultatif", name: "Avis express", price: "49" + NBSP + "€",
+          desc: "Envoyez un fichier. Sous 48" + NBSP + "h ouvrées" + NBSP + ": une vidéo de 10" + NBSP + "minutes ou une note d’une page avec les 3" + NBSP + "plus gros problèmes et comment les corriger.",
+          btn: "Demander un avis express →", subject: "Avis express" },
+        { step: "Étape 2 · avant chaque projet", name: "Bilan express", price: "290" + NBSP + "€",
+          desc: "Une séance de travail de 90" + NBSP + "minutes sur vos fichiers, puis un plan de 2" + NBSP + "pages" + NBSP + ": quoi corriger en premier, avec le temps et le prix de chaque correction.",
+          btn: "Réserver un bilan express →", subject: "Bilan express" }
+      ],
+      offerMailIntro: "Bonjour Nicholas, je viens de faire le test. Mon résultat" + NBSP + ":",
+      offerVat: "TVA non applicable, art. 293" + NBSP + "B du CGI.",
       submit: "Voir mes résultats",
       progress: function(a, t){ return "Réponses" + NBSP + ": " + a + " / " + t; },
       footer: "Conçu par DataGrow · Des questions" + NBSP + "?",
@@ -1437,8 +1466,14 @@
       '&dates=' + remindStart + '/' + remindEnd +
       '&details=' + encodeURIComponent(t.remindDesc + checkLink);
 
-    var price = CLEANUP_PRICE[LANG];
-    var offerMail = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(t.offerSubject);
+    // Email body for the offer buttons: the visitor's stage and section scores, so the request
+    // arrives with context. Nothing is sent until the visitor sends the email themselves.
+    var resultLine = t.stages[stageIndex].name + ' · ' + t.manualHead + ' ' + messyCount + '/' + oppMax +
+      ' · ' + t.qualityHead + ' ' + risk + '/' + confMax + ' · ' + t.aiHead + ' ' + aiRisk + '/' + aiLen;
+    function offerMail(o){
+      return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(o.subject) +
+        '&body=' + encodeURIComponent(t.offerMailIntro + '\n' + resultLine + '\n\n');
+    }
 
     results.innerHTML =
       '<div class="verdict" style="background:' + toneSoft[tone] + ';border-color:transparent;">' +
@@ -1507,8 +1542,16 @@
         '<span class="offer-eyebrow">' + t.offerEyebrow + '</span>' +
         '<h3>' + t.offerTitle + '</h3>' +
         '<p>' + t.offerBody + '</p>' +
-        '<p class="offer-price">' + (price ? price : t.offerQuote) + '</p>' +
-        '<a class="offer-btn" href="' + offerMail + '">' + t.offerBtn + '</a>' +
+        '<div class="offer-options">' + t.offers.map(function(o, i){
+          return '<div class="offer-option' + (i === 0 ? ' offer-option--optional' : '') + '">' +
+            '<span class="offer-step">' + o.step + '</span>' +
+            '<span class="offer-name">' + o.name + '</span>' +
+            '<span class="offer-amount">' + o.price + '</span>' +
+            '<span class="offer-desc">' + o.desc + '</span>' +
+            '<a class="offer-btn" href="' + offerMail(o) + '">' + o.btn + '</a>' +
+          '</div>';
+        }).join('') + '</div>' +
+        '<p class="offer-vat">' + t.offerVat + '</p>' +
       '</div>' +
       '<button class="retake" id="retakeBtn">' + t.retake + '</button>';
 

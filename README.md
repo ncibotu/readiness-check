@@ -1,2 +1,40 @@
 # readiness-check
 Data and AI readiness check
+
+`index.html` is the live version (published to www.datagrow.org/ai-readiness-check).
+Older versions are kept in their own folders so they can still be opened and compared.
+
+| Version | Folder | Notes |
+|---|---|---|
+| 2.1 | `/` (live) | Current version |
+| 2.0 | `v2/` | First v2 release |
+| 1.0 | `v1/` | Original 9-question check, kept unchanged |
+
+## How to release a new version
+1. Copy the current `index.html` into a new folder (e.g. `v2/`) before changing it.
+2. Make the changes in `index.html` and bump `VERSION` near the top of the script.
+3. Add a line to the changelog below.
+4. Commit to `main`. This publishes it live straight away.
+
+## Changelog
+
+### 2.1 (December 2026)
+- The 30-day reminder now links to the site page for the visitor's language: www.datagrow.org/en/ai-readiness-check or www.datagrow.org/fr/test-donnees-ia. It used to add `?lang=`, which the site page ignores.
+
+### 2.0 (December 2026)
+- **Q9 flipped** so "Yes" means a problem, like every other question (EN + FR). Its scoring flag was removed.
+- **Q5 quantified**: "several hours a week" is now "3 hours or more a week" (EN + FR).
+- **New section "AI today" / "L'IA aujourd'hui"** (Q10–12), multiple choice so the questions don't lead:
+  - Q10 What kind of information goes into public AI tools? (general only / sometimes customer, employee or financial details / not sure / we don't use AI)
+  - Q11 How do you decide what goes into AI tools? (written guidance / I decide for myself / I ask my manager or supervisor / we don't use AI)
+  - Q12 Is there a validation process for AI outputs that contain data? (yes, a defined check / informal / no / we don't use AI with our data)
+  - Risk answers: sensitive details, not sure, deciding for yourself, informal or no validation. Scored with its own bar (Fine / Some gaps / Needs ground rules). Option order and risk answers are set in `AI_ORDER` and `AI_RISK`.
+- **The path is now shown**: Clean up → Automate → Add AI, with "You are here" on the visitor's stage. A warning appears when AI is in use without rules.
+- **One AI next step** is added to the three next steps whenever an AI answer flags a risk.
+- **30-day retake reminder**: Google Calendar link or .ics file. No data is collected.
+- **Fixed-price offer** (data clean-up pass) under the booking call. Set `CLEANUP_PRICE` to show a price; it's empty for now, which shows "quoted after a quick look at your file".
+- **PDF**: adds the path, the AI row and the AI answers, and still fits on one page (tested in EN/Letter and FR/A4).
+- Version number shown in the footer and on the PDF.
+
+### 1.0
+- Original check: 9 Yes/No questions (Manual work, Data quality), verdict, next steps, PDF, EN + FR.

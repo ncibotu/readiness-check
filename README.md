@@ -6,7 +6,8 @@ Older versions are kept in their own folders so they can still be opened and com
 
 | Version | Folder | Notes |
 |---|---|---|
-| 2.2 | `/` (live) | Current version |
+| 2.3 | `/` (live) | Current version |
+| 2.2 | `v2.2/` | Fixed-price next steps (€49 / €290) |
 | 2.1 | `v2.1/` | Reminder links per language |
 | 2.0 | `v2/` | First v2 release |
 | 1.0 | `v1/` | Original 9-question check, kept unchanged |
@@ -18,6 +19,9 @@ Older versions are kept in their own folders so they can still be opened and com
 4. Commit to `main`. This publishes it live straight away.
 
 ## Changelog
+
+### 2.3 (December 2026)
+- The English 30-day reminder now links to the main page, www.datagrow.org/ai-readiness-check, instead of www.datagrow.org/en/ai-readiness-check, which duplicated it and is being retired. The French link (www.datagrow.org/fr/test-donnees-ia) is unchanged.
 
 ### 2.2 (December 2026)
 - The results page offers the two fixed-price next steps in place of the "data clean-up pass": **Quick file review / Avis express (€49, optional)** and **Quick data review / Bilan express (€290, before every project, credited against it)**. Each button opens an email with the visitor's stage and section scores filled in. The free 30-minute call stays as it was.

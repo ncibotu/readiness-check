@@ -6,7 +6,8 @@ Older versions are kept in their own folders so they can still be opened and com
 
 | Version | Folder | Notes |
 |---|---|---|
-| 2.3 | `/` (live) | Current version |
+| 2.4 | `/` (live) | Current version |
+| 2.3 | `v2.3/` | Reminder link to the main English page |
 | 2.2 | `v2.2/` | Fixed-price next steps (€49 / €290) |
 | 2.1 | `v2.1/` | Reminder links per language |
 | 2.0 | `v2/` | First v2 release |
@@ -19,6 +20,9 @@ Older versions are kept in their own folders so they can still be opened and com
 4. Commit to `main`. This publishes it live straight away.
 
 ## Changelog
+
+### 2.4 (December 2026)
+- Optional page banner: add `banner=1` to the tool's address (for example `?lang=fr&banner=1`) to show a header with the logo, the page title ("Test données & IA" / "Data & AI check"), three short facts and the Clean up → Automate → Add AI path. It uses the tool's own colours, so it switches between light and dark with the visitor's setting. When the banner is on, the tool's own heading, intro text and logo are hidden so nothing is repeated. Without `banner=1` the tool looks exactly as before.
 
 ### 2.3 (December 2026)
 - The English 30-day reminder now links to the main page, www.datagrow.org/ai-readiness-check, instead of www.datagrow.org/en/ai-readiness-check, which duplicated it and is being retired. The French link (www.datagrow.org/fr/test-donnees-ia) is unchanged.

@@ -724,9 +724,10 @@
   <div>
     <div class="topbar">
       <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTIiIGhlaWdodD0iMTUyIiB2aWV3Qm94PSIwIDAgMTUyIDE1MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEYXRhR3JvdyI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNTAiIHJ4PSIxNy40MyIgZmlsbD0iIzRkNGQ0ZCIgc3Ryb2tlPSIjZmYxNDkzIiBzdHJva2Utd2lkdGg9IjIiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0zLjUpIj48Y2lyY2xlIGN4PSI1Ni4xIiBjeT0iMTAyLjMxIiByPSIyMC41MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJmMmYyIiBzdHJva2Utd2lkdGg9IjEwIi8+PGxpbmUgeDE9Ijc4LjM3IiB5MT0iNTkuMjciIHgyPSI3OC4zNyIgeTI9IjEyMi42NiIgc3Ryb2tlPSIjZjJmMmYyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBkPSJNMTIxLjk5LDMxLjY0Yy43NSw1LjA2LTEsMTAuMjYtMy45NywxNC40MnMtNy4xMSw3LjM1LTExLjQ2LDEwLjAyYy0zLjQxLDIuMDktNy4xMSwzLjkzLTExLjA5LDQuMzZzLTE0LjI1LDEuNjMtMTYuNzktMS40N3YuMTNjMi4xNC0xNi45OSwyNi42Ni0yNC45Niw0My40OS0yNy40NiIgZmlsbD0iIzRmYjQ3ZiIvPjwvZz48L3N2Zz4K" alt="DataGrow logo" class="brand-logo">
-      <div class="lang-switch" role="group" aria-label="Language / Langue">
+      <div class="lang-switch" role="group" aria-label="Language / Langue / Idioma">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>
     </div>
     <span class="eyebrow" id="tEyebrow"></span>
@@ -816,13 +817,15 @@
 
   // Version shown in the footer. Bump it with every published change and add a line to the
   // changelog in README.md. Earlier versions are kept in their own folders (v1/ …).
-  var VERSION = '2.4';
+  var VERSION = '2.5';
 
   // Page linked from the 30-day retake reminder, one per language. English points to the main
   // page (since v2.3; the /en/ duplicate is being retired). The French page's embed sets ?lang=fr.
+  // Spanish (since v2.5): the page at /es/test-datos-ia must exist on the site, with ?lang=es in its embed.
   var CHECK_URL = {
     en: 'https://www.datagrow.org/ai-readiness-check',
-    fr: 'https://www.datagrow.org/fr/test-donnees-ia'
+    fr: 'https://www.datagrow.org/fr/test-donnees-ia',
+    es: 'https://www.datagrow.org/es/test-datos-ia'
   };
   var RETAKE_DAYS = 30;
 
@@ -831,7 +834,7 @@
   // (offers); each button opens an email with the visitor's result filled in.
 
   // ---------------------------------------------------------------------------
-  // All visible text, in English and French. Edit wording here.
+  // All visible text, in English, French and Spanish (since v2.5). Edit wording here.
   // ---------------------------------------------------------------------------
   var STRINGS = {
     en: {
@@ -1113,12 +1116,152 @@
       errNoDownloads: "Le téléchargement n’est pas disponible dans cette vue. Essayez d’ouvrir la page directement dans votre navigateur.",
       errNoDownloadsShort: "Le téléchargement n’est pas disponible dans cette vue.",
       errSave: "Impossible d’enregistrer le PDF. Veuillez réessayer."
+    },
+    es: {
+      pageTitle: "¿IA? Primero, los datos.",
+      bannerTitle: "Test de datos e IA",
+      bannerChips: ["~3" + NBSP + "minutos", "Resultado inmediato en PDF", "Sin correo electrónico"],
+      bannerSteps: ["Datos limpios y fiables", "Menos copiar a mano", "Sobre bases sólidas"],
+      eyebrow: "DataGrow · Test gratuito",
+      title: "¿IA? Primero, los datos.",
+      lede: "Doce preguntas rápidas sobre cómo su negocio maneja realmente los datos en el día a día, y qué lugar ocupa ya la IA. Sin jerga, sin instalar nada. Responda con sinceridad: no hay puntuaciones malas.",
+      metaTime: "~3 minutos",
+      metaYesNo: "Sí o No, más 3" + NBSP + "opciones rápidas",
+      manualHead: "Trabajo manual",
+      manualSub: "Dónde se está yendo hoy el esfuerzo hecho a mano.",
+      qualityHead: "Calidad de los datos",
+      qualitySub: "Hasta qué punto puede fiarse de las cifras que ya tiene.",
+      aiHead: "La IA hoy",
+      aiSub: "Cómo se usan hoy las herramientas de IA, y con qué reglas. Elija la respuesta más cercana a la realidad.",
+      manualBarTitle: "Indicador de trabajo manual",
+      qualityBarTitle: "Indicador de calidad de los datos",
+      aiBarTitle: "Indicador de uso de la IA",
+      yes: "Sí", no: "No",
+      tierGood: "Bajo control", tierWarn: "Algunos retos", tierRisk: "Cuesta tiempo y dinero",
+      aiTierGood: "Bajo control", aiTierWarn: "Algunas lagunas", aiTierRisk: "Hacen falta reglas",
+      aiQuestions: [
+        { q: "¿Qué tipo de información se introduce en herramientas de IA públicas (ChatGPT, Gemini, Claude…) en el trabajo?",
+          options: { general: "Solo contenido general (sin nombres ni cifras)", sensitive: "A veces datos de clientes, empleados o financieros", unsure: "No estoy seguro/a", none: "No usamos herramientas de IA" } },
+        { q: "¿Cómo decide qué se introduce en las herramientas de IA?",
+          options: { written: "Sigo unas pautas por escrito", self: "Lo decido yo mismo/a", supervisor: "Pregunto a mi responsable", none: "No usamos herramientas de IA" } },
+        { q: "¿Existe un proceso de validación para los resultados de la IA que contienen datos (cifras, tablas, resúmenes)?",
+          options: { yes: "Sí, una revisión definida antes de usarlos", informal: "Informal, depende de quién", no: "No", none: "No usamos la IA con nuestros datos" } }
+      ],
+      aiCaption: function(n, m){ return "<strong>" + n + (n === 1 ? " respuesta" : " respuestas") + " de " + m + "</strong> " + (n === 1 ? "indica" : "indican") + " un uso de la IA sin reglas ni revisiones claras."; },
+      pathHead: "Su camino",
+      pathSub: "Primero datos fiables, luego la automatización, después la IA. Aquí es donde está hoy.",
+      pathHere: "Usted está aquí",
+      stages: [
+        { name: "Ordenar", desc: "Datos en los que confiar: un archivo maestro, sin duplicados, con formatos comunes." },
+        { name: "Automatizar", desc: "Dejar de copiar y rehacer a mano: conectar archivos y herramientas, automatizar los informes." },
+        { name: "Añadir IA", desc: "Usar la IA sobre datos sólidos, con reglas claras sobre lo que se introduce." }
+      ],
+      aiRulesNote: "Sus respuestas sobre la IA muestran falta de reglas o de revisiones. Establezca ya unas reglas básicas, esté en la etapa que esté.",
+      remindHead: "¿Quiere ver cómo avanza?",
+      remindBody: "Añada un recordatorio para repetir el test dentro de 30" + NBSP + "días. Va directamente a su calendario: no recogemos ningún dato.",
+      remindGoogle: "Añadir a Google Calendar",
+      remindIcs: "Otro calendario (.ics)",
+      remindTitle: "Repetir el test de DataGrow",
+      remindDesc: "Hace 30 días hizo el test de datos e IA de DataGrow. Repítalo para ver qué ha cambiado: ",
+      remindFile: "recordatorio-test-datagrow.ics",
+      offerEyebrow: "Siguientes pasos a precio fijo",
+      offerTitle: "¿Quiere una mirada experta a sus archivos?",
+      offerBody: "Todo proyecto empieza con una Revisión exprés de datos, y su importe se descuenta del proyecto. ¿Aún no lo tiene claro? Empiece con una Revisión rápida de archivo.",
+      offers: [
+        { step: "Paso 1 · opcional", name: "Revisión rápida de archivo", price: "49" + NBSP + "€",
+          desc: "Envíe un archivo. En 48" + NBSP + "horas laborables: un vídeo de 10" + NBSP + "minutos o una nota de una página con los 3" + NBSP + "problemas principales y cómo corregirlos.",
+          btn: "Pedir una revisión rápida →", subject: "Revisión rápida de archivo" },
+        { step: "Paso 2 · antes de cada proyecto", name: "Revisión exprés de datos", price: "290" + NBSP + "€",
+          desc: "Una sesión de trabajo de 90" + NBSP + "minutos sobre sus archivos y después un plan de 2" + NBSP + "páginas: qué corregir primero, con el tiempo y el precio de cada corrección.",
+          btn: "Reservar una revisión exprés →", subject: "Revisión exprés de datos" }
+      ],
+      offerMailIntro: "Hola Nicholas, acabo de hacer el test. Mi resultado:",
+      offerVat: "IVA no aplicable, art. 293" + NBSP + "B del Código General de Impuestos francés (CGI).",
+      submit: "Ver mis resultados",
+      progress: function(a, t){ return a + " de " + t + " respondidas"; },
+      footer: "Creado por DataGrow · ¿Preguntas?",
+      manualQuestions: [
+        "¿Pasa a mano a una hoja de cálculo o a un programa información que viene de papeles, PDF, correos o tiques?",
+        "¿Copia y pega datos entre distintas hojas de cálculo, aplicaciones o herramientas?",
+        "¿Rehace a mano el mismo informe, gráfico o resumen con regularidad (cada semana, cada mes)?",
+        "¿Revisa sus cifras a ojo para encontrar errores, en lugar de con formatos o controles automáticos?",
+        "¿Usted o alguien de su equipo dedica 3" + NBSP + "horas o más a la semana a tareas de datos repetitivas, como introducir, dar formato o archivar datos?"
+      ],
+      aiQuestion: "¿Usa o ha probado la IA (ChatGPT, Gemini, Claude…) para una tarea de datos o de su negocio?",
+      qualityQuestions: [
+        "¿Una misma información (como el nombre o la dirección de un cliente) aparece escrita de forma distinta en distintos sitios?",
+        "Cuando abre un informe, ¿tiene que revisarlo o actualizarlo a mano antes de fiarse de las cifras?",
+        "¿Aparecen a menudo duplicados, erratas o datos que faltan cuando revisa sus datos?",
+        "¿Una misma fecha, categoría o referencia se escribe de formas distintas según quién la introduce o cuándo? (p." + NBSP + "ej. 03/12 o 3" + NBSP + "dic., «Cliente A» o «cliente a»)"
+      ],
+      verdicts: {
+        ready: {
+          eyebrow: "Listo para automatizar",
+          title: "Tiene tiempo que recuperar, y datos lo bastante limpios para hacerlo rápido",
+          body: "Buena parte de su semana se sigue yendo en trabajo manual con datos, pero los datos en sí están en buen estado. Ese es el orden correcto: automatizar primero los pasos manuales y, cuando funcione de forma fiable, las herramientas de IA tendrán una base sólida con la que trabajar."
+        },
+        cleanup: {
+          eyebrow: "Ordenar, luego automatizar",
+          title: "Automatizar sobre datos poco fiables solo mueve el desorden más rápido",
+          body: "Hay mucho trabajo manual, y los datos detrás tienen problemas de fiabilidad: duplicados, formatos que no coinciden o cifras que hay que volver a comprobar. Ordenar los datos antes de automatizar le evitará rehacer el trabajo más adelante."
+        },
+        hidden: {
+          eyebrow: "Riesgo oculto",
+          title: "El día a día parece automatizado, pero las cifras quizá no se sostengan del todo",
+          body: "El trabajo manual ya es bastante limitado, y eso está bien. Pero sus respuestas sobre calidad de datos apuntan a incoherencias que quizá no se ven en el día a día. Merece la pena revisarlo antes de construir más informes o automatizaciones encima."
+        },
+        good: {
+          eyebrow: "En buena forma",
+          title: "Poco trabajo manual y datos bastante limpios",
+          body: "Ya parte de una buena posición: poco trabajo manual y datos en los que, en general, puede confiar. Lo básico está en su sitio, así que las herramientas de IA tendrán algo fiable sobre lo que construir, en lugar de un desorden que ordenar primero."
+        }
+      },
+      manualCaption: function(n, m){ return "<strong>" + n + (n === 1 ? " respuesta" : " respuestas") + " de " + m + "</strong> " + (n === 1 ? "indica" : "indican") + " trabajo manual con datos."; },
+      qualityCaption: function(n, m){ return "<strong>" + n + (n === 1 ? " respuesta" : " respuestas") + " de " + m + "</strong> " + (n === 1 ? "indica" : "indican") + " datos en los que no puede confiar del todo."; },
+      aiLabel: "Herramientas de IA", aiOn: "Ya usa o prueba la IA", aiOff: "Aún no ha probado la IA",
+      recapShow: "Ver todas sus respuestas", recapHide: "Ocultar sus respuestas",
+      download: "Descargar resultados (PDF)",
+      cta: "Cuando sus datos son sólidos, es cuando la IA da resultados. ¿Quiere ayuda para decidir por dónde empezar? Reserve una llamada gratuita de 30 minutos y repasaremos juntos sus respuestas.",
+      bookBtn: "Reservar mi llamada gratuita (30 min) →",
+      ctaAlt: "O escriba a",
+      nextHead: "Sus próximos pasos",
+      nextSub: "Según sus respuestas: cosas pequeñas y prácticas que puede empezar esta semana.",
+      pdfBook: "Reserve una llamada gratuita de 30 minutos:",
+      steps: {
+        m0: "Localice dónde vuelve a escribir la misma información (una factura de proveedor, un pedido, un formulario) y anote cuántas veces ocurre por semana. Suele ser lo más fácil de automatizar.",
+        m1: "Haga una lista de los 2 o 3 archivos o herramientas entre los que copia datos cada semana. Conectarlos suele ser una mejora rápida.",
+        m2: "Elija el informe que rehace más a menudo y cronométrelo la próxima vez. Ese es su punto de partida, y un buen candidato para un informe automático.",
+        m3: "Añada controles sencillos donde los errores cuestan más: por ejemplo, señalar los totales que no cuadran o las celdas vacías.",
+        m4: "Calcule cuántas horas a la semana dedica su equipo a tareas de datos repetitivas. Incluso una cifra aproximada muestra lo que vale automatizar.",
+        q0: "Elija un archivo «maestro» para sus clientes (o productos) y conviértalo en el único lugar donde se hacen cambios.",
+        q1: "Anote qué cifras revisa siempre antes de fiarse de un informe: eso muestra exactamente dónde fallan sus datos.",
+        q2: "Limpie primero el archivo que más usa: elimine duplicados y complete lo que falta antes de construir nada encima.",
+        q3: "Acuerde unas reglas sencillas con su equipo: un solo formato de fecha, una sola lista de categorías, una sola forma de nombrar a los clientes.",
+        g1: "Elija un informe recurrente y cronométrelo: es su punto de partida para medir las mejoras futuras.",
+        g2: "Anote las 3 cifras que más consulta para dirigir su negocio. Un panel sencillo solo con ellas puede ahorrarle tiempo cada semana.",
+        g3: "Sus bases son sólidas, así que es un buen momento para probar la IA en una tarea real: por ejemplo, resumir las opiniones de clientes o preparar respuestas.",
+        a0: "Haga una lista corta de «nunca pegar» (nombres de clientes, salarios, datos bancarios, contratos) y póngala a la vista donde su equipo usa la IA. Los datos personales están protegidos por el RGPD, sea cual sea la herramienta.",
+        a1: "Escriba una norma de uso de la IA de una página: qué herramientas están permitidas, qué se puede introducir, a quién preguntar en caso de duda. Una hora de trabajo, y un primer paso hacia lo básico del RGPD y del Reglamento europeo de IA.",
+        a2: "Fije un paso de validación sencillo: antes de que un resultado de la IA con cifras llegue a un cliente o a una decisión, alguien lo comprueba con su propio archivo. Son los datos limpios los que hacen que esa comprobación sea rápida."
+      },
+      retake: "Repetir el test",
+      pdfSubline: function(d){ return "DataGrow · Test gratuito · Resultados del " + d; },
+      pdfGlance: "Sus resultados de un vistazo",
+      pdfAnswers: "Sus respuestas",
+      pdfClosing: "Cuando sus datos son sólidos, es cuando la IA da resultados. ¿Preguntas sobre estos resultados, o sobre por dónde empezar?",
+      pdfFile: "resultados-test-datos-ia-datagrow.pdf",
+      pdfFormat: "a4",
+      dateLocale: "es-ES",
+      errPdfLib: "No se ha cargado la biblioteca PDF. Compruebe su conexión e inténtelo de nuevo.",
+      errNoDownloads: "Las descargas no están disponibles en esta vista. Pruebe a abrir la página directamente en su navegador.",
+      errNoDownloadsShort: "Las descargas no están disponibles en esta vista.",
+      errSave: "No se ha podido guardar el PDF. Inténtelo de nuevo."
     }
   };
 
   // ---------------------------------------------------------------------------
-  // Language: ?lang=fr|en in the link wins, then the visitor's last choice,
-  // then the browser language. French -> A4 PDF, English -> US Letter.
+  // Language: ?lang=en|fr|es in the link wins, then the visitor's last choice,
+  // then the browser language. French and Spanish -> A4 PDF, English -> US Letter.
   // ---------------------------------------------------------------------------
   function detectLang(){
     try {
@@ -1130,7 +1273,9 @@
       if (saved && STRINGS[saved]) return saved;
     } catch (e) {}
     var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    return nav.indexOf('fr') === 0 ? 'fr' : 'en';
+    if (nav.indexOf('fr') === 0) return 'fr';
+    if (nav.indexOf('es') === 0) return 'es';
+    return 'en';
   }
   var LANG = detectLang();
   function T(){ return STRINGS[LANG]; }

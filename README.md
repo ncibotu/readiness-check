@@ -6,7 +6,8 @@ Older versions are kept in their own folders so they can still be opened and com
 
 | Version | Folder | Notes |
 |---|---|---|
-| 2.4 | `/` (live) | Current version |
+| 2.5 | `/` (live) | Current version: Spanish added |
+| 2.4 | `v2.4/` | Optional page banner (`banner=1`) |
 | 2.3 | `v2.3/` | Reminder link to the main English page |
 | 2.2 | `v2.2/` | Fixed-price next steps (€49 / €290) |
 | 2.1 | `v2.1/` | Reminder links per language |
@@ -20,6 +21,11 @@ Older versions are kept in their own folders so they can still be opened and com
 4. Commit to `main`. This publishes it live straight away.
 
 ## Changelog
+
+### 2.5 (December 2026)
+- **Spanish version.** An ES button joins EN and FR, and `?lang=es` opens the check in Spanish. Visitors whose browser is set to Spanish get Spanish automatically. Everything is translated: questions, answers, results, next steps, the two fixed-price offers, the reminder and the PDF (A4, like French). Written with "usted", so it suits both Spain and Latin America.
+- The Spanish 30-day reminder links to www.datagrow.org/es/test-datos-ia. That page needs to exist on the Google Site, with the tool embedded using `?lang=es`.
+- Restored the missing `v2.3/` folder from the repo's history and kept 2.4 in `v2.4/`.
 
 ### 2.4 (December 2026)
 - Optional page banner: add `banner=1` to the tool's address (for example `?lang=fr&banner=1`) to show a header with the logo, the page title ("Test données & IA" / "Data & AI check"), three short facts and the Clean up → Automate → Add AI path. It uses the tool's own colours, so it switches between light and dark with the visitor's setting. When the banner is on, the tool's own heading, intro text and logo are hidden so nothing is repeated. Without `banner=1` the tool looks exactly as before.

@@ -6,7 +6,8 @@ Older versions are kept in their own folders so they can still be opened and com
 
 | Version | Folder | Notes |
 |---|---|---|
-| 2.6 | `/` (live) | Current version: DataCrece brand (`brand=datacrece`) |
+| 2.6.1 | `/` (live) | Current version: DataCrece booking link |
+| 2.6 | `v2.6/` | DataCrece brand (`brand=datacrece`) |
 | 2.5 | `v2.5/` | Spanish added |
 | 2.4 | `v2.4/` | Optional page banner (`banner=1`) |
 | 2.3 | `v2.3/` | Reminder link to the main English page |
@@ -23,11 +24,14 @@ Older versions are kept in their own folders so they can still be opened and com
 
 ## Changelog
 
+### 2.6.1 (December 2026)
+- DataCrece now books through its own Google Calendar booking page (https://calendar.app.google/DdDTryCSdP37HGyF7) instead of the DataGrow Calendly link, on the page and on the PDF. DataGrow is unchanged.
+- 2.6 kept in `v2.6/`.
+
 ### 2.6 (December 2026)
 - **Two brands, one tool.** The check shows DataGrow by default, exactly as before. Add `brand=datacrece` to the tool's address (for example `?brand=datacrece&lang=fr`) to show **DataCrece** instead. A page on datacrece.fr that embeds the tool is also detected automatically.
 - With DataCrece: every text and file name says DataCrece; the contact email is niko@datacrece.fr (page, footer, offer emails and PDF); the title and PDF button use terracotta (#c2562f) instead of DataGrow pink; the logo is hidden on the page and the PDF until DataCrece has one; the 30-day reminder links to datacrece.fr pages.
 - Brand settings live in `BRANDS` near the top of the script. The DataCrece reminder pages are www.datacrece.fr/test-donnees-ia, /en/data-ai-check and /es/test-datos-ia: create them on the site (each embedding the tool with `?brand=datacrece&lang=…`) or change the addresses there.
-- To do: DataCrece still uses the DataGrow Calendly link (it shows on the PDF). Replace `booking` under `datacrece` once a DataCrece booking link exists.
 - 2.5 kept in `v2.5/`.
 
 ### 2.5 (December 2026)

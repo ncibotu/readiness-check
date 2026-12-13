@@ -115,7 +115,7 @@
     letter-spacing:-0.01em;
     margin:12px 0 6px;
     text-wrap:balance;
-    color:#ff1493;
+    color:var(--brand-title,#ff1493);
   }
   .lede{
     color:var(--ink-muted);
@@ -689,7 +689,9 @@
   .banner-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--surface);}
   .banner-step:nth-child(1) .banner-num{background:var(--accent);}
   .banner-step:nth-child(2) .banner-num{background:var(--quality);}
-  .banner-step:nth-child(3) .banner-num{background:#ff1493;color:#fff;}
+  .banner-step:nth-child(3) .banner-num{background:var(--brand-title,#ff1493);color:#fff;}
+  /* v2.6: brands without a logo (DataCrece for now) hide the logo images */
+  .no-logo .brand-logo, .no-logo .banner-brand img{display:none;}
   .banner-step b{font-size:15px;color:var(--ink);}
   .banner-step.is-first b{color:var(--accent-ink);}
   .banner-step small{font-size:12.5px;line-height:1.35;color:var(--ink-muted);}
@@ -806,27 +808,73 @@
 
   <div id="results" hidden></div>
 
-  <footer><span id="tFooter"></span> <a href="mailto:niko@datagrow.org" style="color:inherit;">niko@datagrow.org</a> · <span id="tVersion"></span></footer>
+  <footer><span id="tFooter"></span> <a id="tFooterMail" href="mailto:niko@datagrow.org" style="color:inherit;">niko@datagrow.org</a> · <span id="tVersion"></span></footer>
 </div>
 
 <script>
 (function(){
   var NBSP = ' ';
-  var BOOKING_URL = 'https://calendly.com/niko-datagrow/30min';
-  var CONTACT_EMAIL = 'niko@datagrow.org';
+  // ---------------------------------------------------------------------------
+  // Brands (since v2.6). The tool shows DataGrow by default. Add ?brand=datacrece to the
+  // tool's address (for example ?brand=datacrece&lang=fr) to show DataCrece instead: name,
+  // contact email, booking link, reminder pages, title colour, logo and PDF all follow.
+  // A page on datacrece.fr that embeds the tool is also detected from the referrer.
+  // ---------------------------------------------------------------------------
+  var BRANDS = {
+    datagrow: {
+      name: 'DataGrow',
+      slug: 'datagrow',
+      domain: 'datagrow.org',
+      email: 'niko@datagrow.org',
+      booking: 'https://calendly.com/niko-datagrow/30min',
+      titleColor: '#ff1493',
+      pdfButtonRGB: [209, 15, 114], // #D10F72
+      logo: true,
+      // Page linked from the 30-day retake reminder, one per language. English points to the main
+      // page (since v2.3; the /en/ duplicate is being retired). The French page's embed sets ?lang=fr.
+      // Spanish (since v2.5): the page at /es/test-datos-ia must exist on the site, with ?lang=es in its embed.
+      checkUrl: {
+        en: 'https://www.datagrow.org/ai-readiness-check',
+        fr: 'https://www.datagrow.org/fr/test-donnees-ia',
+        es: 'https://www.datagrow.org/es/test-datos-ia'
+      }
+    },
+    datacrece: {
+      name: 'DataCrece',
+      slug: 'datacrece',
+      domain: 'datacrece.fr',
+      email: 'niko@datacrece.fr',
+      // TODO: replace with a DataCrece booking link once it exists (the address shows on the PDF).
+      booking: 'https://calendly.com/niko-datagrow/30min',
+      titleColor: '#c2562f', // terracotta, so DataCrece doesn't reuse DataGrow pink
+      pdfButtonRGB: [194, 86, 47],
+      logo: false, // no DataCrece logo yet: logos are hidden on the page and the PDF
+      // These pages must exist on datacrece.fr, each embedding the tool with ?brand=datacrece&lang=…
+      checkUrl: {
+        fr: 'https://www.datacrece.fr/test-donnees-ia',
+        en: 'https://www.datacrece.fr/en/data-ai-check',
+        es: 'https://www.datacrece.fr/es/test-datos-ia'
+      }
+    }
+  };
+  function detectBrand(){
+    try {
+      var b = (new URLSearchParams(window.location.search).get('brand') || '').toLowerCase();
+      if (BRANDS[b]) return b;
+    } catch (e) {}
+    try { if (/datacrece/i.test(document.referrer || '')) return 'datacrece'; } catch (e) {}
+    return 'datagrow';
+  }
+  var BRAND = BRANDS[detectBrand()];
+
+  var BOOKING_URL = BRAND.booking;
+  var CONTACT_EMAIL = BRAND.email;
 
   // Version shown in the footer. Bump it with every published change and add a line to the
   // changelog in README.md. Earlier versions are kept in their own folders (v1/ …).
-  var VERSION = '2.5';
+  var VERSION = '2.6';
 
-  // Page linked from the 30-day retake reminder, one per language. English points to the main
-  // page (since v2.3; the /en/ duplicate is being retired). The French page's embed sets ?lang=fr.
-  // Spanish (since v2.5): the page at /es/test-datos-ia must exist on the site, with ?lang=es in its embed.
-  var CHECK_URL = {
-    en: 'https://www.datagrow.org/ai-readiness-check',
-    fr: 'https://www.datagrow.org/fr/test-donnees-ia',
-    es: 'https://www.datagrow.org/es/test-datos-ia'
-  };
+  var CHECK_URL = BRAND.checkUrl;
   var RETAKE_DAYS = 30;
 
   // Paid next steps shown on the results page (since v2.2): the €49 file review and the €290
@@ -1277,6 +1325,29 @@
     if (nav.indexOf('es') === 0) return 'es';
     return 'en';
   }
+  // v2.6: swap the brand name in every text (and file name) when the brand isn't DataGrow.
+  (function rebrandStrings(){
+    if (BRAND.slug === 'datagrow') return;
+    function swap(v){
+      return v.replace(/datagrow\.org/g, BRAND.domain).replace(/DataGrow/g, BRAND.name).replace(/datagrow/g, BRAND.slug);
+    }
+    function walk(o){
+      Object.keys(o).forEach(function(k){
+        var v = o[k];
+        if (typeof v === 'string') o[k] = swap(v);
+        else if (typeof v === 'function') o[k] = (function(fn){ return function(){ var r = fn.apply(this, arguments); return typeof r === 'string' ? swap(r) : r; }; })(v);
+        else if (v && typeof v === 'object') walk(v);
+      });
+    }
+    walk(STRINGS);
+  })();
+  try {
+    document.documentElement.style.setProperty('--brand-title', BRAND.titleColor);
+    if (!BRAND.logo) document.body.classList.add('no-logo');
+    var fm = document.getElementById('tFooterMail');
+    if (fm) { fm.href = 'mailto:' + CONTACT_EMAIL; fm.textContent = CONTACT_EMAIL; }
+  } catch (e) {}
+
   var LANG = detectLang();
   function T(){ return STRINGS[LANG]; }
 
@@ -1788,9 +1859,9 @@
       function esc(s){ return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
       var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
       var ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DataGrow//Readiness check//' + LANG.toUpperCase(),
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BRAND.name + '//Readiness check//' + LANG.toUpperCase(),
         'BEGIN:VEVENT',
-        'UID:' + stamp + '-' + Math.random().toString(36).slice(2) + '@datagrow.org',
+        'UID:' + stamp + '-' + Math.random().toString(36).slice(2) + '@' + BRAND.domain,
         'DTSTAMP:' + stamp,
         'DTSTART;VALUE=DATE:' + remindStart,
         'DTEND;VALUE=DATE:' + remindEnd,
@@ -1840,11 +1911,11 @@
 
       // Logo + email, top right
       var logoSize = 34;
-      try { doc.addImage(LOGO_PNG, 'PNG', pageWidth - margin - logoSize, 22, logoSize, logoSize); } catch (e) {}
+      if (BRAND.logo) { try { doc.addImage(LOGO_PNG, 'PNG', pageWidth - margin - logoSize, 22, logoSize, logoSize); } catch (e) {} }
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(92, 106, 96);
-      doc.text('niko@datagrow.org', pageWidth - margin, 22 + logoSize + 11, { align: 'right' });
+      doc.text(CONTACT_EMAIL, pageWidth - margin, BRAND.logo ? 22 + logoSize + 11 : 30, { align: 'right' });
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(17);
@@ -2022,7 +2093,7 @@
       var btnLabel = t.bookBtn.replace(/\s*→\s*$/, '') + '  »'; // the → arrow isn't in the PDF's built-in font
       var btnW = doc.getTextWidth(btnLabel) + 32;
       var btnH = 26;
-      doc.setFillColor(209, 15, 114); // #D10F72
+      doc.setFillColor(BRAND.pdfButtonRGB[0], BRAND.pdfButtonRGB[1], BRAND.pdfButtonRGB[2]);
       doc.roundedRect(margin, y, btnW, btnH, 5, 5, 'F');
       doc.setTextColor(255, 255, 255);
       doc.text(btnLabel, margin + 16, y + 17);
@@ -2031,7 +2102,7 @@
       // Plain-text link underneath, for printed copies.
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
-      doc.setTextColor(209, 15, 114);
+      doc.setTextColor(BRAND.pdfButtonRGB[0], BRAND.pdfButtonRGB[1], BRAND.pdfButtonRGB[2]);
       doc.textWithLink(BOOKING_URL, margin, y, { url: BOOKING_URL });
       doc.setTextColor(92, 106, 96);
       var urlW = doc.getTextWidth(BOOKING_URL + '   ·   ');

@@ -6,7 +6,8 @@ Older versions are kept in their own folders so they can still be opened and com
 
 | Version | Folder | Notes |
 |---|---|---|
-| 2.6.1 | `/` (live) | Current version: DataCrece booking link |
+| 2.7 | `/` (live) | Current version: DataCrece look (pink, logo, Lexend) |
+| 2.6.1 | `v2.6.1/` | DataCrece booking link |
 | 2.6 | `v2.6/` | DataCrece brand (`brand=datacrece`) |
 | 2.5 | `v2.5/` | Spanish added |
 | 2.4 | `v2.4/` | Optional page banner (`banner=1`) |
@@ -23,6 +24,13 @@ Older versions are kept in their own folders so they can still be opened and com
 4. Commit to `main`. This publishes it live straight away.
 
 ## Changelog
+
+### 2.7 (December 2026)
+- **DataCrece look.** With the DataCrece brand the check now matches datacrece.fr: always light (white background, even when the visitor's device is in dark mode), charcoal text, DataCrece pink #FF1493 for the title, buttons and highlights, leaf green for "under control", and the Lexend font. The terracotta title and the dark green theme are gone for DataCrece.
+- The dc logo now shows on the page and on the PDF (taken from the DataCrece web banner). The PDF button is DataCrece pink.
+- Fixed the French reminder link: it now goes to www.datacrece.fr/fr/test-donnees-ia (the page that exists).
+- DataGrow is unchanged.
+- 2.6.1 kept in `v2.6.1/`.
 
 ### 2.6.1 (December 2026)
 - DataCrece now books through its own Google Calendar booking page (https://calendar.app.google/DdDTryCSdP37HGyF7) instead of the DataGrow Calendly link, on the page and on the PDF. DataGrow is unchanged.

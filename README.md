@@ -6,7 +6,8 @@ Older versions are kept in their own folders so they can still be opened and com
 
 | Version | Folder | Notes |
 |---|---|---|
-| 2.7 | `/` (live) | Current version: DataCrece look (pink, logo, Lexend) |
+| 2.7.1 | `/` (live) | Current version: DataCrece colours on the PDF |
+| 2.7 | `v2.7/` | DataCrece look (pink, logo, Lexend) |
 | 2.6.1 | `v2.6.1/` | DataCrece booking link |
 | 2.6 | `v2.6/` | DataCrece brand (`brand=datacrece`) |
 | 2.5 | `v2.5/` | Spanish added |
@@ -24,6 +25,10 @@ Older versions are kept in their own folders so they can still be opened and com
 4. Commit to `main`. This publishes it live straight away.
 
 ## Changelog
+
+### 2.7.1 (December 2026)
+- DataCrece PDF colours: section headings are charcoal instead of cyan, and the small labels, the current step of the path and the step numbers are DataCrece pink instead of green. Set with `pdfHeadRGB` and `pdfAccentRGB` in `BRANDS`. DataGrow's PDF is unchanged.
+- 2.7 kept in `v2.7/`.
 
 ### 2.7 (December 2026)
 - **DataCrece look.** With the DataCrece brand the check now matches datacrece.fr: always light (white background, even when the visitor's device is in dark mode), charcoal text, DataCrece pink #FF1493 for the title, buttons and highlights, leaf green for "under control", and the Lexend font. The terracotta title and the dark green theme are gone for DataCrece.
